@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: "Paid orders for SweetCakes Bakery workspace."
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: workspace_id
+        tests: [not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['paid']
+
+  - name: stg_order_items
+    description: "Order line items with cleaned and typed values."
+    columns:
+      - name: order_id
+        tests: [not_null]
+      - name: cake_id
+        tests: [not_null]
+      - name: quantity
+        tests: [not_null]
+
+  - name: stg_product_performance_snapshot
+    description: "Latest gold-layer product performance snapshot."
+    columns:
+      - name: cake_id
+        tests: [not_null, unique]
+      - name: revenue_rank
+        tests: [not_null]
+      - name: waste_adjusted_margin_rank
+        tests: [not_null]

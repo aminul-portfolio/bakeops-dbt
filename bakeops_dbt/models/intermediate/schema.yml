@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_product_revenue
+    description: "Per-product revenue from paid operational orders."
+    columns:
+      - name: cake_id
+        tests: [not_null, unique]
+      - name: operational_revenue
+        tests: [not_null]
+
+  - name: int_product_margins
+    description: "Per-product revenue joined to gold-layer margin snapshot."
+    columns:
+      - name: cake_id
+        tests: [not_null, unique]

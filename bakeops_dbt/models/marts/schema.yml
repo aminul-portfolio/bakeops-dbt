@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: mart_product_performance
+    description: "Product-level performance mart with rank-inversion analysis."
+    columns:
+      - name: cake_id
+        tests: [not_null, unique]
+      - name: cake_name
+        tests: [not_null]
+      - name: revenue_rank
+        tests: [not_null]
+      - name: waste_adjusted_margin_rank
+        tests: [not_null]
+      - name: rank_movement_label
+        tests:
+          - accepted_values:
+              values:
+                - 'margin_weaker_than_revenue_suggests'
+                - 'margin_stronger_than_revenue_suggests'
+                - 'ranks_aligned'
+      - name: has_rank_inversion
+        tests:
+          - accepted_values:
+              values: [0, 1]
+
+  - name: mart_rank_inversion
+    description: "Products where revenue rank exceeds waste-adjusted margin rank."
+    columns:
+      - name: cake_id
+        tests: [not_null, unique]
+      - name: has_rank_inversion
+        tests:
+          - accepted_values:
+              values: [1]

@@ -1,0 +1,25 @@
+﻿version: 2
+
+sources:
+  - name: bakeops_raw
+    description: "Raw BI exports from BakeOps Intelligence Django application."
+    database: bakeops
+    schema: main
+    tables:
+      - name: raw_fact_orders
+        description: "Orders fact table — one row per order."
+      - name: raw_fact_order_items
+        description: "Order line items — one row per cake per order."
+      - name: raw_fact_waste
+        description: "Waste records — one row per waste event."
+      - name: raw_fact_production_batches
+        description: "Production batches — one row per batch."
+      - name: raw_dim_cake
+      - name: raw_dim_ingredient
+      - name: raw_dim_customer
+      - name: raw_dim_occasion
+      - name: raw_dim_collection
+      - name: raw_daily_bakery_metrics
+        description: "Gold-layer daily KPI snapshot."
+      - name: raw_product_performance_snapshot
+        description: "Gold-layer product performance snapshot — source of truth for ranks."
