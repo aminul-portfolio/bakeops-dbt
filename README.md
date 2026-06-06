@@ -6,69 +6,57 @@
 
 A dbt and DuckDB analytics project that transforms BakeOps exported CSV data into tested product-performance marts.
 
-## What this project demonstrates
+## Why this exists
 
-This project demonstrates how BakeOps Intelligence exported data can be transformed into a structured analytics layer using dbt and DuckDB.
+BakeOps Intelligence is a Django analytics project for bakery operations, product performance, and margin-aware decision support. This companion dbt project shows how the same exported BakeOps data can be transformed through a clean analytics engineering workflow.
+
+The main business problem is that revenue-only ranking can hide weaker margin performance. The final mart preserves the key BakeOps finding: Birthday Classic ranks first by revenue but drops to fourth by waste-adjusted margin.
 
 Upstream project:
 
 - BakeOps Intelligence: https://github.com/aminul-portfolio/bakeops-intelligence
 
-The dbt project preserves the BakeOps signature insight:
+## Architecture
+
+```text
+BakeOps CSV exports
+  -> DuckDB raw tables
+    -> dbt sources
+      -> staging models
+        -> intermediate models
+          -> mart models
+```
+
+## Model layers
+
+| Layer | Models / Sources | Purpose |
+|---|---|---|
+| Sources | 11 raw BakeOps export tables | Declare raw DuckDB tables for dbt lineage |
+| Staging | stg_orders, stg_order_items, stg_product_performance_snapshot | Clean, filter, cast, and standardise raw inputs |
+| Intermediate | int_product_revenue, int_product_margins | Prepare reusable product revenue and margin logic |
+| Marts | mart_product_performance, mart_rank_inversion | Provide reviewer-ready analytical outputs |
+
+Materialisation pattern:
+
+- staging models: views
+- intermediate models: views
+- mart models: tables
+
+## Signature insight
+
+The main mart, `mart_product_performance`, shows that Birthday Classic is the highest-revenue product, but it drops to rank 4 when evaluated by waste-adjusted margin.
 
 | cake_name | revenue_rank | waste_adjusted_margin_rank | margin_rank_gap | has_rank_inversion |
 |---|---:|---:|---:|---:|
 | Birthday Classic | 1 | 4 | 3 | 1 |
 
-## Architecture
-
-BakeOps CSV exports -> DuckDB raw tables -> dbt sources -> staging models -> intermediate models -> marts
-
-## Model layers
-
-Sources:
-- raw_fact_orders
-- raw_fact_order_items
-- raw_product_performance_snapshot
-- eight supporting BakeOps export tables
-
-Staging:
-- stg_orders
-- stg_order_items
-- stg_product_performance_snapshot
-
-Intermediate:
-- int_product_revenue
-- int_product_margins
-
-Marts:
-- mart_product_performance
-- mart_rank_inversion
-
-## Signature insight
-
-The main mart, mart_product_performance, shows that Birthday Classic is the highest-revenue product, but it drops to rank 4 when evaluated by waste-adjusted margin.
-
-| metric | value |
-|---|---:|
-| revenue_rank | 1 |
-| waste_adjusted_margin_rank | 4 |
-| margin_rank_gap | 3 |
-| has_rank_inversion | 1 |
+This rank inversion suggests that revenue alone is not enough for product-performance decisions. Waste-adjusted margin provides a more realistic view of product quality from a business perspective.
 
 ## How to run
 
 From the repository root:
 
-1. Create and activate a virtual environment.
-2. Install requirements.
-3. Run load_bakeops_data.py.
-4. Change into the dbt project folder.
-5. Run dbt debug.
-6. Run dbt build.
-
-PowerShell command sequence:
-
+```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -76,6 +64,7 @@ python load_bakeops_data.py
 cd bakeops_dbt
 dbt debug
 dbt build
+```
 
 The local DuckDB file must be created from the BakeOps exported CSV files before running dbt models.
 
@@ -91,11 +80,24 @@ This project includes dbt data tests covering:
 
 Expected v1 result:
 
-| item | expected |
+| Item | Expected |
 |---|---:|
 | dbt models | 7 |
 | dbt data tests | 26 |
 | dbt build errors | 0 |
+
+Evidence files are available in:
+
+```text
+docs/sample_outputs/
+```
+
+Key evidence files:
+
+- `dbt_build_output.txt`
+- `dbt_test_output.txt`
+- `mart_product_performance_output.md`
+- `mart_rank_inversion_output.md`
 
 ## What this project does not claim
 
@@ -111,8 +113,4 @@ It does not include:
 
 ## Acceptance criterion
 
-A reviewer can run dbt build, see all tests pass, and confirm that mart_product_performance contains:
-
-| cake_name | revenue_rank | waste_adjusted_margin_rank |
-|---|---:|---:|
-| Birthday Classic | 1 | 4 |
+A reviewer can run `dbt build`, see all tests pass, and confirm that `mart_product_performance` contains the Birthday Classic rank-inversion result.
