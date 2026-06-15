@@ -1,0 +1,6 @@
+customer_id,workspace_id,full_name,email,phone,postcode,is_repeat_customer,points_balance,lifetime_points_earned,lifetime_points_redeemed
+2,1,Daniel Ahmed,daniel@example.com,,CR0 2BB,True,140,180,40
+4,1,Imran Chowdhury,imran@example.com,,CR7 4DD,True,75,120,45
+5,1,Laura Smith,laura@example.com,,CR8 5EE,False,10,10,0
+1,1,Maya Patel,maya@example.com,,CR0 1AA,True,220,310,90
+3,1,Sophie Green,sophie@example.com,,CR2 3CC,False,30,30,0

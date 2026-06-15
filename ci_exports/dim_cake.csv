@@ -1,0 +1,13 @@
+cake_id,cake_name,slug,code,category,occasion_type,is_active,variant_id,variant_label,serves_min,serves_max,price,is_default_variant
+1,Birthday Classic,demo-birthday-classic,BIRTHDAY-CLASSIC,Birthday,party,True,1,"8"" • serves 10–12",10,12,45.00,True
+10,Chocolate Hazelnut Deluxe,demo-chocolate-hazelnut-deluxe,CHOCOLATE-HAZELNUT-DELUXE,Chocolate,other,True,10,"8"" • serves 10–12",10,12,52.00,True
+7,Kids Rainbow Cake,demo-kids-rainbow-cake,KIDS-RAINBOW-CAKE,Kids,party,True,7,"8"" • serves 12–14",12,14,42.00,True
+2,Lemon Poppy,demo-lemon-poppy,LEMON-POPPY,Everyday,other,True,2,"6"" • serves 6–8",6,8,28.00,True
+3,Luxury Chocolate,demo-luxury-chocolate,LUXURY-CHOCOLATE,Chocolate,other,True,3,"6"" • serves 6–8",6,8,38.00,True
+9,Matcha Citrus Slice,demo-matcha-citrus-slice,MATCHA-CITRUS-SLICE,Everyday,other,True,9,Slice • serves 1–2,1,2,6.50,True
+12,Mini Cupcake Selection,demo-mini-cupcake-selection,MINI-CUPCAKE-SELECTION,Cupcakes,party,True,12,12 mini cupcakes,12,12,22.00,True
+8,Office Treat Box,demo-office-treat-box,OFFICE-TREAT-BOX,Treat Box,other,True,8,12-piece box,12,12,36.00,True
+5,Red Velvet Celebration,demo-red-velvet-celebration,RED-VELVET-CELEBRATION,Birthday,party,True,5,"8"" • serves 10–12",10,12,48.00,True
+6,Vanilla Berry Cloud,demo-vanilla-berry-cloud,VANILLA-BERRY-CLOUD,Everyday,other,True,6,"6"" • serves 6–8",6,8,32.00,True
+11,Vegan Raspberry Loaf,demo-vegan-raspberry-loaf,VEGAN-RASPBERRY-LOAF,Vegan,other,True,11,Loaf • serves 8–10,8,10,24.00,True
+4,Wedding Rose,demo-wedding-rose,WEDDING-ROSE,Wedding,wedding,True,4,"10"" • serves 20–24",20,24,95.00,True

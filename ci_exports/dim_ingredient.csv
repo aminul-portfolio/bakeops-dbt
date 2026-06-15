@@ -1,0 +1,9 @@
+ingredient_id,workspace_id,ingredient_name,supplier_id,supplier_name,unit,cost_per_unit,current_stock_quantity,reorder_level_quantity,is_active
+3,1,Butter,3,Fresh Dairy Co,kg,6.4000,4.000,5.000,True
+5,1,Dark Chocolate,2,Cocoa Direct,kg,9.5000,3.000,4.000,True
+8,1,Decorative Icing,1,London Flour Mill,kg,5.8000,2.000,3.000,True
+4,1,Eggs,3,Fresh Dairy Co,each,0.2800,90.000,60.000,True
+1,1,Flour,1,London Flour Mill,kg,1.2000,18.000,10.000,True
+6,1,Fresh Cream,3,Fresh Dairy Co,l,3.2000,5.000,6.000,True
+7,1,Lemon Zest,4,Fruit & Zest Market,kg,7.0000,0.800,1.000,True
+2,1,Sugar,1,London Flour Mill,kg,0.9500,12.000,8.000,True

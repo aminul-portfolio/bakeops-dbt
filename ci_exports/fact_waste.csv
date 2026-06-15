@@ -1,0 +1,5 @@
+waste_id,workspace_id,waste_date,reason,ingredient_id,ingredient_name,cake_id,cake_name,variant_id,variant_label,batch_line_id,quantity,estimated_cost,notes
+3,1,2026-06-14,expiry,6,Fresh Cream,,,,,,1.200,3.84,Fresh cream close to expiry.
+1,1,2026-06-14,overproduction,,,1,Birthday Classic,1,"8"" • serves 10–12",1,1.000,18.50,Birthday Classic overproduction after large party batch.
+2,1,2026-06-14,quality_issue,,,1,Birthday Classic,1,"8"" • serves 10–12",1,1.000,14.25,Decorative icing quality issue.
+4,1,2026-06-14,recipe_error,7,Lemon Zest,2,Lemon Poppy,2,"6"" • serves 6–8",4,0.200,1.40,Recipe measurement issue.

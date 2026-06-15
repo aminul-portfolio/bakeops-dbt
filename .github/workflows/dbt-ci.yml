@@ -1,0 +1,68 @@
+name: dbt CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  dbt-build:
+    runs-on: ubuntu-latest
+    env:
+      BAKEOPS_EXPORTS_PATH: ci_exports
+      DBT_PROFILES_DIR: ${{ github.workspace }}/bakeops_dbt
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Load demo fixtures into DuckDB
+        run: python load_bakeops_data.py
+
+      - name: dbt debug
+        working-directory: bakeops_dbt
+        run: dbt debug
+
+      - name: dbt deps
+        working-directory: bakeops_dbt
+        run: dbt deps
+
+      - name: dbt build
+        working-directory: bakeops_dbt
+        run: dbt build
+
+      - name: Summarize dbt run results
+        if: always()
+        run: |
+          RESULTS_FILE="${{ github.workspace }}/bakeops_dbt/target/run_results.json"
+          if [ ! -f "$RESULTS_FILE" ]; then
+            echo "run_results.json not found at $RESULTS_FILE"
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          import sys
+          from collections import Counter
+          from pathlib import Path
+
+          results_path = Path("bakeops_dbt/target/run_results.json")
+          data = json.loads(results_path.read_text(encoding="utf-8"))
+          counts = Counter(r.get("status") for r in data.get("results", []))
+          print("dbt resource status counts:")
+          for status, count in sorted(counts.items()):
+              print(f"  {status}: {count}")
+          if any(r.get("status") == "error" for r in data.get("results", [])):
+              sys.exit(1)
+          PY

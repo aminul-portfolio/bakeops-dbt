@@ -1,0 +1,5 @@
+occasion_id,workspace_id,occasion_name,description,is_active
+3,1,Anniversary,Anniversary and family celebration demand.,True
+1,1,Birthday,Birthday cake demand and party orders.,True
+4,1,Everyday Treat,Small everyday cake orders.,True
+2,1,Wedding,Wedding and celebration cake demand.,True

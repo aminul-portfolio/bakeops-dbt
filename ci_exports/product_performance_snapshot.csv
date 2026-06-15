@@ -1,0 +1,5 @@
+snapshot_id,workspace_id,snapshot_date,cake_id,cake_name,variant_id,variant_label,revenue,quantity_sold,paid_order_count,ingredient_cost,gross_margin,gross_margin_percent,waste_cost,waste_adjusted_margin,waste_adjusted_margin_percent,revenue_rank,waste_adjusted_margin_rank,action_flag,action_reason
+1,1,2026-06-14,1,Birthday Classic,1,"8"" • serves 10–12",405.00,9,3,121.77,283.23,69.93,32.75,250.48,61.85,1,4,review,"This product sells strongly, but waste-adjusted margin rank is weaker than revenue rank."
+2,1,2026-06-14,4,Wedding Rose,4,"10"" • serves 20–24",190.00,2,1,55.06,134.94,71.02,0.00,134.94,71.02,2,2,stable,This product has stable revenue and margin performance.
+4,1,2026-06-14,3,Luxury Chocolate,3,"6"" • serves 6–8",76.00,2,1,25.98,50.02,65.82,0.00,50.02,65.82,3,3,stable,This product has stable revenue and margin performance.
+3,1,2026-06-14,2,Lemon Poppy,2,"6"" • serves 6–8",56.00,2,1,9.40,46.60,83.21,1.40,45.20,80.71,4,1,promote,This product has stronger waste-adjusted margin performance than revenue ranking suggests.
