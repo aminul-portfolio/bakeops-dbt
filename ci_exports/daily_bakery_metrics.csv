@@ -1,0 +1,2 @@
+metric_id,workspace_id,metric_date,revenue,paid_orders,average_order_value,total_items_sold,ingredient_cost,gross_margin,gross_margin_percent,waste_cost,waste_adjusted_margin,waste_adjusted_margin_percent
+1,1,2026-06-14,727.00,6,121.17,15,212.21,514.79,70.81,37.99,476.80,65.58

@@ -1,0 +1,5 @@
+collection_id,key,label,icon,description,is_active,sort_order
+1,demo-birthday,Birthday Zone,🎂,Demo collection for Birthday Zone.,True,1
+2,demo-wedding,Wedding Collection,💍,Demo collection for Wedding Collection.,True,2
+3,demo-chocolate,Chocolate Collection,🍫,Demo collection for Chocolate Collection.,True,3
+4,demo-everyday,Everyday Treats,☕,Demo collection for Everyday Treats.,True,4

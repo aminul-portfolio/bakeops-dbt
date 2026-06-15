@@ -1,10 +1,17 @@
 # bakeops-dbt
 
+[![dbt CI](https://github.com/aminul-portfolio/bakeops-dbt/actions/workflows/dbt-ci.yml/badge.svg)](https://github.com/aminul-portfolio/bakeops-dbt/actions/workflows/dbt-ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![dbt](https://img.shields.io/badge/dbt-core-orange)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 A dbt and DuckDB analytics project that transforms BakeOps exported CSV data into tested product-performance marts.
+
+## dbt CI and reviewer evidence
+
+GitHub Actions runs **dbt CI** on every push and pull request to `main`. The workflow uses DuckDB with repo-local demo CSV fixtures from `ci_exports/`, loads them via `python load_bakeops_data.py`, then runs `dbt debug`, `dbt deps`, and `dbt build`.
+
+`dbt build` covers **7 models** and **26 data tests**. This is local, reviewer-verifiable dbt Core evidence - not a cloud deployment claim.
 
 ## Why this exists
 
@@ -19,7 +26,7 @@ Upstream project:
 ## Architecture
 
 ```text
-BakeOps CSV exports
+BakeOps CSV exports (ci_exports/)
   -> DuckDB raw tables
     -> dbt sources
       -> staging models
@@ -62,11 +69,28 @@ python -m venv .venv
 pip install -r requirements.txt
 python load_bakeops_data.py
 cd bakeops_dbt
+$env:DBT_PROFILES_DIR = (Get-Location).Path
 dbt debug
+dbt deps
 dbt build
 ```
 
-The local DuckDB file must be created from the BakeOps exported CSV files before running dbt models.
+By default, `load_bakeops_data.py` reads demo fixtures from `ci_exports/`. Set `BAKEOPS_EXPORTS_PATH` to override the fixture directory.
+
+## Reviewer verification
+
+Windows PowerShell commands to reproduce the same dbt Core evidence locally:
+
+```powershell
+python load_bakeops_data.py
+cd bakeops_dbt
+$env:DBT_PROFILES_DIR = (Get-Location).Path
+dbt debug
+dbt deps
+dbt build
+```
+
+Expected result: 7 models and 26 data tests pass with 0 errors.
 
 ## Tests
 
@@ -101,15 +125,16 @@ Key evidence files:
 
 ## What this project does not claim
 
-This repository is a local dbt and DuckDB analytics project using seeded demo exports.
+This repository is a **local DuckDB demo project** using seeded demo exports from `ci_exports/`.
 
-It does not include:
+It does not include or claim:
 
-- external platforms
-- scheduling tools
-- deployed app functionality
-- payment handling
-- automated delivery workflow
+- cloud warehouse connectivity
+- orchestration or scheduling
+- dbt Cloud deployment
+- production deployment
+- Power BI Service refresh or auto-refresh
+- external platforms, payment handling, or automated delivery workflow
 
 ## Acceptance criterion
 

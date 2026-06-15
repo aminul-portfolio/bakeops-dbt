@@ -1,0 +1,7 @@
+bakeops_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../bakeops.duckdb
+      threads: 1

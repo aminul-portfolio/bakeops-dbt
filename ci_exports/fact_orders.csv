@@ -1,0 +1,8 @@
+order_id,workspace_id,workspace_name,order_number,customer_id,occasion_id,delivery_slot_id,order_date,required_date,status,channel,subtotal,discount_amount,total_amount,loyalty_points_earned,loyalty_points_redeemed
+1,1,SweetCakes Bakery,SC-1001,1,1,1,2026-06-11,2026-06-14,paid,website,135.00,0.00,135.00,6,0
+2,1,SweetCakes Bakery,SC-1002,2,1,1,2026-06-11,2026-06-14,paid,phone,90.00,0.00,90.00,4,0
+3,1,SweetCakes Bakery,SC-1003,3,4,2,2026-06-12,2026-06-15,paid,website,76.00,0.00,76.00,3,0
+4,1,SweetCakes Bakery,SC-1004,4,2,3,2026-06-13,2026-06-16,paid,in_store,190.00,0.00,190.00,8,25
+5,1,SweetCakes Bakery,SC-1005,5,4,3,2026-06-13,2026-06-16,paid,social,56.00,0.00,56.00,2,0
+6,1,SweetCakes Bakery,SC-1006,1,1,4,2026-06-14,2026-06-17,fulfilled,website,180.00,0.00,180.00,9,30
+7,1,SweetCakes Bakery,SC-1007,2,3,5,2026-06-14,2026-06-18,confirmed,phone,95.00,0.00,95.00,0,0
