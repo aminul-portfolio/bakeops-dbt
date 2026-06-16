@@ -3,8 +3,8 @@
 sources:
   - name: bakeops_raw
     description: "Raw BI exports from BakeOps Intelligence Django application."
-    database: bakeops
-    schema: main
+    database: "{{ target.database }}"
+    schema: "{{ target.schema }}"
     tables:
       - name: raw_fact_orders
         description: "Orders fact table — one row per order."

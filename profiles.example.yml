@@ -1,0 +1,16 @@
+bakeops_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: bakeops.duckdb
+      threads: 1
+
+    bigquery:
+      type: bigquery
+      method: service-account
+      project: your-gcp-project-id
+      dataset: your_dataset_name
+      keyfile: G:/projects/workflow_tools/secrets/bakeops-dbt-bigquery-service-account.json
+      threads: 4
+      location: EU
