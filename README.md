@@ -16,6 +16,21 @@ GitHub Actions runs **dbt CI** on every push and pull request to `main`. The wor
 
 `dbt build` covers **7 models** and **26 data tests**. This is local, reviewer-verifiable dbt Core evidence - not a cloud deployment claim.
 
+### Sprint 64 - Optional BigQuery target validation
+
+Sprint 64 extends this dbt Core portfolio project from a DuckDB-only local workflow to a dual-target validation setup: DuckDB remains the default local/reviewer target, while BigQuery is available as an optional cloud-warehouse validation target.
+
+The BigQuery target uses an external `profiles.yml` and a service-account key stored outside the repository. The committed `profiles.example.yml` contains placeholders only, so reviewers can see the required structure without exposing credentials.
+
+The same 7-model, 26-test dbt project now validates successfully against both targets:
+
+```text
+DuckDB:   PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=33
+BigQuery: PASS=33 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=33
+```
+
+This is portfolio-level BigQuery validation, not a production deployment. It does not claim dbt Cloud, orchestration, scheduled jobs, automated refresh, live customer data, managed warehouse operations, or enterprise deployment.
+
 <br/>
 
 <div align="center">
@@ -53,7 +68,7 @@ dbt + DuckDB analytics engineering project transforming **BakeOps Intelligence C
 BakeOps Intelligence (Django)  ->  SQL Evidence Layer  ->  bakeops-dbt (this repo)
 ```
 
-**Local DuckDB only** - no cloud warehouse, no orchestration, no production deployment, no live customers.
+**DuckDB default local target; optional BigQuery validation target via external profile.** No production warehouse deployment. No orchestration, no production deployment, no live customers.
 
 <br/>
 
@@ -252,11 +267,11 @@ Done. ✓
 
 <br/>
 
-This repository is a **local DuckDB demo project** using seeded demo exports from `ci_exports/`.
+This repository is a **dbt Core portfolio project** using seeded demo exports from `ci_exports/`, with DuckDB as the default local/reviewer target and BigQuery available as an optional validation target through an external profile.
 
 | Boundary | Status |
 |:---|:---|
-| Data warehouse | Local DuckDB only - no Snowflake, no BigQuery, no Redshift |
+| Data warehouse | DuckDB default local target; optional BigQuery validation target via external profile. No production warehouse deployment. |
 | Orchestration | Not implemented - `dbt build` only |
 | dbt Cloud | Not claimed - no dbt Cloud deployment |
 | Production deployment | None |
@@ -268,7 +283,7 @@ This repository is a **local DuckDB demo project** using seeded demo exports fro
 
 It does not include or claim:
 
-- cloud warehouse connectivity
+- production cloud warehouse deployment or managed warehouse operations
 - orchestration or scheduling
 - dbt Cloud deployment
 - production deployment
@@ -292,7 +307,7 @@ It does not include or claim:
 ---
 
 <div align="center">
-<sub>Portfolio project - seeded demo data - local DuckDB - no cloud warehouse - no orchestration - no production deployment</sub>
+<sub>Portfolio project - seeded demo data - local DuckDB default - optional BigQuery validation target - no orchestration - no production deployment</sub>
 </div>
 
 <br/>

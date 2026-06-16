@@ -11,7 +11,8 @@ models:
       - name: status
         tests:
           - accepted_values:
-              values: ['paid']
+              arguments:
+                values: ['paid']
 
   - name: stg_order_items
     description: "Order line items with cleaned and typed values."

@@ -7,3 +7,13 @@ logs/
 __pycache__/
 
 bakeops_dbt/.user.yml
+
+# Cloud credentials and local secrets
+secrets/
+credentials/
+*.key
+*.pem
+.env
+.env.*
+*service-account*.json
+*gcp-credentials*.json
